@@ -439,7 +439,7 @@
 
   function resetFilters(pageId) {
     if (pageId === 'page-detail') {
-      $('#f-date-start').value = '2026-11-28';
+      $('#f-date-start').value = '2026-11-01';
       $('#f-date-end').value = '2026-11-30';
       $('#f-org').value = '';
       $('#f-mch').value = '';
