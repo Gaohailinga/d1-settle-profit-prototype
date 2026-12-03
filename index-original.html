@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>D1结算手续费分润 - 分润管理系统</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="top-nav">
+  <div class="brand">统一门户系统</div>
+  <div class="nav-items">
+    <div class="nav-item">首页</div>
+    <div class="nav-item">商户管理</div>
+    <div class="nav-item">交易数据</div>
+    <div class="nav-item active">分润管理</div>
+    <div class="nav-item">风控管理</div>
+    <div class="nav-item">产品中心</div>
+  </div>
+</div>
+
+<div class="side-menu">
+  <div class="menu-group-title">月分润管理</div>
+  <div class="menu-item" data-page="month">查看月分润</div>
+  <div class="menu-item active" data-page="detail">查看月分润明细</div>
+  <div class="menu-group-title">日分润管理</div>
+  <div class="menu-item" data-page="day">查看日分润</div>
+  <div class="menu-group-title">跑批管理</div>
+  <div class="menu-item" data-page="batch">跑批管理</div>
+  <div class="menu-item" data-page="mail">跑批异常邮件</div>
+</div>
+
+<div class="main">
+
+  <!-- 分润明细 -->
+  <section class="page active" id="page-detail">
+    <div class="page-title">查看月分润明细</div>
+    <div class="panel">
+      <div class="filter-area">
+        <div class="filter-item"><label>分润日期</label><input type="date" id="f-date-start" value="2026-11-28"><span style="color:#c0c4cc">至</span><input type="date" id="f-date-end" value="2026-11-30"></div>
+        <div class="filter-item"><label>机构号</label><input type="text" id="f-org" placeholder="不填为全部"></div>
+        <div class="filter-item"><label>商户号</label><input type="text" id="f-mch" placeholder="不填为全部"></div>
+        <div class="filter-item"><label>分润明细类型</label>
+          <select id="f-detail-type">
+            <option value="SETTLE" selected>结算产品</option>
+            <option value="BANK">银行账户产品</option>
+            <option value="VALUE">增值产品</option>
+          </select>
+        </div>
+        <div class="filter-item"><label>分润类型</label>
+          <select id="f-profit-type">
+            <option value="">全部</option>
+            <option value="D1_SETTLE_BY_TRANSACTION">D1结算-笔笔收</option>
+            <option value="D1_SETTLE_HOLIDAY">D1结算-节假日收</option>
+          </select>
+        </div>
+        <div class="filter-item"><label>交易类型</label>
+          <select id="f-trade-type">
+            <option value="">全部</option>
+            <option value="SETTLE">结算</option>
+            <option value="REFUND">退票</option>
+          </select>
+        </div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-primary">查询</button>
+        <button class="btn">重置</button>
+        <button class="btn">导出</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="stat-bar">
+        <div class="stat-item"><span class="stat-label">记录数</span><span class="stat-value" id="detail-stat-count">0</span></div>
+        <div class="stat-item"><span class="stat-label">结算金额合计</span><span class="stat-value" id="detail-stat-amount">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">商户手续费合计</span><span class="stat-value" id="detail-stat-fee">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">机构成本合计</span><span class="stat-value" id="detail-stat-cost">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">分润净额</span><span class="stat-value blue" id="detail-stat-profit">0.00</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th style="width:52px">序号</th>
+              <th>分润日期</th>
+              <th>商户号</th>
+              <th>商户名称</th>
+              <th>机构号</th>
+              <th>机构名称</th>
+              <th>项目名称</th>
+              <th>分润类型</th>
+              <th>交易类型</th>
+              <th>结算笔数</th>
+              <th>结算金额</th>
+              <th>商户手续费</th>
+              <th>机构成本</th>
+              <th>分润金额</th>
+              <th style="width:90px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="detail-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="detail-page-info">共 8 条</span><button class="pg-btn active">1</button></div>
+    </div>
+  </section>
+
+  <!-- 日结外表 -->
+  <section class="page" id="page-day">
+    <div class="page-title">查看日分润</div>
+    <div class="panel">
+      <div class="filter-area">
+        <div class="filter-item"><label>分润日期</label><input type="date" id="d-date" value="2026-11-29"></div>
+        <div class="filter-item"><label>机构号</label><input type="text" id="d-org" placeholder="不填为全部"></div>
+        <div class="filter-item"><label>机构名称</label><input type="text" id="d-org-name" placeholder="不填为全部"></div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-primary">查询</button>
+        <button class="btn">重置</button>
+        <button class="btn">导出</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stat-bar">
+        <div class="stat-item"><span class="stat-label">机构数</span><span class="stat-value" id="day-stat-count">0</span></div>
+        <div class="stat-item"><span class="stat-label">分润合计</span><span class="stat-value" id="day-stat-total">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">结算产品分润合计</span><span class="stat-value blue" id="day-stat-settle">0.00</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th style="width:52px">序号</th>
+              <th>分润日期</th>
+              <th>机构号</th>
+              <th>机构名称</th>
+              <th>银行卡分润</th>
+              <th>二维码分润</th>
+              <th>分润合计</th>
+              <th>银行账户产品分润</th>
+              <th>提现产品分润</th>
+              <th>结算产品分润</th>
+              <th>增值产品分润</th>
+              <th>开票金额</th>
+              <th>扣除税点</th>
+              <th>实发金额</th>
+              <th style="width:90px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="day-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="day-page-info">共 3 条</span><button class="pg-btn active">1</button></div>
+    </div>
+  </section>
+
+  <!-- 月结外表 -->
+  <section class="page" id="page-month">
+    <div class="page-title">查看月分润</div>
+    <div class="panel">
+      <div class="filter-area">
+        <div class="filter-item"><label>分润月份</label><input type="month" id="m-month" value="2026-11"></div>
+        <div class="filter-item"><label>机构号</label><input type="text" id="m-org" placeholder="不填为全部"></div>
+        <div class="filter-item"><label>机构名称</label><input type="text" id="m-org-name" placeholder="不填为全部"></div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-primary">查询</button>
+        <button class="btn">重置</button>
+        <button class="btn">导出</button>
+        <button class="btn">申请分润</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="stat-bar">
+        <div class="stat-item"><span class="stat-label">机构数</span><span class="stat-value" id="month-stat-count">0</span></div>
+        <div class="stat-item"><span class="stat-label">分润合计</span><span class="stat-value" id="month-stat-total">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">结算产品分润合计</span><span class="stat-value blue" id="month-stat-settle">0.00</span></div>
+        <div class="stat-item"><span class="stat-label">实发金额合计</span><span class="stat-value" id="month-stat-real">0.00</span></div>
+      </div>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead>
+            <tr>
+              <th style="width:52px">序号</th>
+              <th>分润月份</th>
+              <th>机构号</th>
+              <th>机构名称</th>
+              <th>银行卡分润</th>
+              <th>二维码分润</th>
+              <th>分润合计</th>
+              <th>银行账户产品分润</th>
+              <th>提现产品分润</th>
+              <th>结算产品分润</th>
+              <th>增值产品分润</th>
+              <th>开票金额</th>
+              <th>扣除税点</th>
+              <th>实发金额</th>
+              <th style="width:90px">操作</th>
+            </tr>
+          </thead>
+          <tbody id="month-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="month-page-info">共 3 条</span><button class="pg-btn active">1</button></div>
+    </div>
+  </section>
+
+  <!-- 手工跑批 -->
+  <section class="page" id="page-batch">
+    <div class="page-title">跑批管理</div>
+    <div class="panel">
+      <div class="panel-title">新建跑批任务</div>
+      <div class="filter-area">
+        <div class="filter-item"><label>跑批类型</label>
+          <select id="batch-type">
+            <option value="SETTLE" selected>结算产品</option>
+            <option value="BANK">银行账户产品</option>
+            <option value="VALUE">增值产品</option>
+          </select>
+        </div>
+        <div class="filter-item"><label>身份维度</label>
+          <select id="batch-identity">
+            <option value="ALL" selected>全部</option>
+            <option value="ORG">机构</option>
+            <option value="MCH">商户</option>
+            <option value="PROJECT">项目</option>
+          </select>
+        </div>
+        <div class="filter-item"><label>身份值</label><input type="text" id="batch-identity-value" placeholder="选择全部时无需填写" disabled></div>
+        <div class="filter-item"><label>结算开始日期</label><input type="date" id="batch-date-start" value="2026-11-28"></div>
+        <div class="filter-item"><label>结算结束日期</label><input type="date" id="batch-date-end" value="2026-11-29"></div>
+        <div class="filter-item" style="width:100%"><label>备注</label><input type="text" id="batch-remark" placeholder="选填，最长 200 字" style="flex:1"></div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:13px;color:#606266;margin-bottom:8px">子类型<span style="color:#e6483d">*</span></div>
+        <div class="check-line">
+          <label class="check-item"><input type="checkbox" id="ck-by-transaction" checked>D1结算手续费（笔笔收）</label>
+          <label class="check-item"><input type="checkbox" id="ck-holiday" checked>D1结算手续费（节假日收）</label>
+        </div>
+        <div style="font-size:12px;color:#909399;margin-top:8px">结果按结算流水号覆盖，不累加；同一请求号重复提交只执行一次。</div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-primary" id="btn-batch-submit">提交跑批</button>
+        <button class="btn" id="btn-batch-reset">取消</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 异常邮件 -->
+  <section class="page" id="page-mail">
+    <div class="page-title">跑批异常邮件</div>
+    <div class="panel">
+      <div class="filter-area">
+        <div class="filter-item"><label>异常日期</label><input type="date" id="ml-date" value="2026-11-29"></div>
+        <div class="filter-item"><label>异常类型</label>
+          <select id="ml-type">
+            <option value="">全部</option>
+            <option value="机构成本缺失">机构成本缺失</option>
+            <option value="费率快照缺失">费率快照缺失</option>
+            <option value="退票未找到原结算">退票未找到原结算</option>
+            <option value="计费结果异常">计费结果异常</option>
+          </select>
+        </div>
+        <div class="filter-item"><label>机构号</label><input type="text" id="ml-org" placeholder="不填为全部"></div>
+      </div>
+      <div class="btn-area">
+        <button class="btn btn-primary">查询</button>
+        <button class="btn">重置</button>
+      </div>
+    </div>
+    <div class="pager" style="margin:0 0 8px"><span id="mail-page-info">共 4 条异常</span></div>
+    <div id="mail-list"></div>
+  </section>
+
+</div>
+
+<div class="modal-mask" id="modal-mask">
+  <div class="modal-box">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">分润计算组成</div>
+      <button class="modal-close">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
